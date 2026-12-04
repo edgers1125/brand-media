@@ -6,7 +6,7 @@
 | Type | Print, flyer (for flyering, offline only) |
 | Size | A5, 148 x 210 mm portrait |
 | Branch | Sta. Lucia Mall (0967 325 3555) and San Mateo (0956 783 2775) |
-| Status | Approved |
+| Status | Superseded by [Dec 2026, 81 medicines](../2026-12-yakap-81-gamot-flyer/print.md) |
 | Design | [source-sta-lucia.html](source-sta-lucia.html), [source-san-mateo.html](source-san-mateo.html), branch template [template.html](template.html) |
 
 Revamp of the old "Libreng Gamot" PhilHealth YAKAP flyer into the current MedSource look: logo and PhilHealth YAKAP Gamot Accredited badge on white, forest hero band with "May PhilHealth ka? LIBRENG GAMOT!", green "Claim up to PHP 20,000" block, "75 kinds of medicines" with the 8 covered categories as tiles, navy footer with branch, phone, Facebook page and "Certified #MedMura". Poppins only, vector logos.
