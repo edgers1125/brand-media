@@ -43,6 +43,7 @@ body.story .tag{margin-top:22px;padding-top:18px}
 .tag .w{font-weight:600;font-size:18px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
 .tag .t{font-weight:700;font-size:30px}.tag .t small{font-weight:500;font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-right:10px;vertical-align:5px}
 body.story .ad{font-size:21px}
+.badge{flex:none;background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.badge img{display:block}
 body.sq .logo{height:62px}
 body.sq .kick{font-size:17px}body.sq .kick b{font-size:24px}
 body.sq .foot{padding:24px var(--mx) PBpx}
@@ -57,10 +58,10 @@ body.sq .pill{font-size:19px;padding:9px 22px}
 
 """
 
-def foot(bg, btn="Send message", lab="MedSource San Mateo, call or text", phone="0956 783 2775"):
+def foot(bg, btn="Send message", lab="MedSource San Mateo, call or text", phone="0956 783 2775", addr="RNC Building, B125 L2-F Gen. Luna Ave., Ampid I, San Mateo, Rizal"):
     return f"""<div class="foot" style="background:{bg}">
   <div class="r"><div><div class="lab">{lab}</div><div class="ph">{phone}</div></div><div class="btn">{btn}</div></div>
-  <div class="ad">RNC Building, B125 L2-F Gen. Luna Ave., Ampid I, San Mateo, Rizal</div>
+  <div class="ad">{addr}</div>
   <div class="tag"><span class="w">Retail and Wholesale</span><span class="t"><small>Certified</small>#Med<span class="g">Mura</span></span></div>
 </div>"""
 
@@ -201,11 +202,11 @@ ADS["8-yakap-libreng-gamot"] = ("#033F75", """
 <style>
 .yh{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:36px var(--mx) 40px;
  background:linear-gradient(180deg,rgba(2,42,79,.86) 0%,rgba(2,42,79,.78) 55%,rgba(2,42,79,.92) 100%),url(pharmacy.webp) center 45%/cover}
-.yh .q{color:#fff;font-weight:600;font-size:QSpx;line-height:1.1;margin-top:20px}
+.yh .q{color:#fff;font-weight:600;font-size:ZQSpx;line-height:1.1;margin-top:20px}
 .yh .h{color:#fff;font-size:HB8px;margin-top:6px}
 .claim{margin-top:24px;display:flex;align-items:center;gap:24px}
 .claim .l{color:#fff;font-weight:700;font-size:28px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase;border-left:8px solid var(--green);padding-left:18px}
-.claim .amt{color:#fff;font-weight:800;font-size:AMpx;line-height:1;white-space:nowrap}.claim .amt small{font-size:42px;color:var(--green);margin-right:8px}
+.claim .amt{color:#fff;font-weight:800;font-size:ZAMpx;line-height:1;white-space:nowrap}.claim .amt small{font-size:42px;color:var(--green);margin-right:8px}
 .where{background:var(--cream);padding:30px var(--mx);flex:none}
 .where h3{color:var(--forest);font-weight:700;font-size:20px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -226,6 +227,109 @@ TOP_Y
 <div class="cd"><div class="ic hh"><img src="st-mattheus-logo.png"></div><div><b>St. Mattheus Medical Hospital</b><span>Also serving YAKAP here</span></div></div></div></div>
 FOOT_Y
 """)
+
+# 9 How to claim YAKAP GAMOT (Sta. Lucia): cream ground, numbered steps, forest footer
+ADS["9-yakap-how-to-claim"] = ("#FFFDF8", """
+<style>
+.mid{padding:6px var(--mx) 40px;color:var(--navy)}
+.mid .h{font-size:HBApx}
+.mid p{font-size:28px;margin-top:14px;color:var(--slate)}
+.steps{display:grid;gap:16px}
+.st{background:#fff;border:2px solid var(--tint);border-radius:20px;padding:18px 24px;display:flex;align-items:center;gap:22px}
+.n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center}
+.st.last{background:var(--forest);border-color:var(--forest)}.st.last .n{background:var(--green);color:var(--deep)}.st.last b{color:#fff}.st.last span{color:#E9EFE6}
+.st b{display:block;font-weight:700;font-size:29px;line-height:1.15;color:var(--navy)}
+.st span{display:block;font-size:21px;line-height:1.35;color:var(--slate);margin-top:4px}
+body.story .st{padding:24px 26px}body.story .steps{gap:16px}body.story .st b{font-size:32px}body.story .st span{font-size:23px}
+body.sq .st{padding:12px 20px;gap:16px}body.sq .n{width:50px;height:50px;font-size:26px}body.sq .st b{font-size:24px}body.sq .st span{font-size:17px}body.sq .steps{gap:10px}body.sq .mid p{font-size:22px;margin-top:8px}
+</style>
+TOP_SLC
+<div class="mid grow ev"><div class="grp"><div class="h">How to claim your<br><span style="color:var(--forest)">libreng YAKAP gamot</span></div>
+<p>5 easy steps. Up to PHP 20,000 a year.</p></div>
+<div class="steps">
+<div class="st"><div class="n">1</div><div><b>Register to YAKAP</b><span>Via the eGovPH app, a PhilHealth office or a YAKAP clinic</span></div></div>
+<div class="st"><div class="n">2</div><div><b>Choose your YAKAP clinic</b><span>Your first visit there makes it your YAKAP clinic</span></div></div>
+<div class="st"><div class="n">3</div><div><b>Get your free check-up</b><span>Consultation and lab tests at your YAKAP clinic</span></div></div>
+<div class="st"><div class="n">4</div><div><b>Get your GAMOT prescription</b><span>Your YAKAP doctor gives you a prescription security code</span></div></div>
+<div class="st last"><div class="n">5</div><div><b>Claim at MedSource Sta. Lucia</b><span>Bring the code and a valid ID, we'll assist you</span></div></div>
+</div></div>
+<div class="stripe"></div>
+FOOT_SLF
+""")
+
+# 10 Ad-safe YAKAP flyer (Sta. Lucia): white top, forest hero, green claim, navy footer
+ADS["10-yakap-flyer-sta-lucia"] = ("#fff", """
+<style>
+.fh{flex:1 1 auto;background:var(--forest);padding:34px var(--mx) 40px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.fh .q{font-weight:600;font-size:ZQSpx;line-height:1.1;margin-top:20px}
+.fh .h{font-size:HBBpx;margin-top:6px}
+.cl{margin-top:26px;background:var(--green);color:var(--deep);border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
+.cl .l{font-weight:700;font-size:28px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase}
+.cl .amt{font-weight:800;font-size:ZAMpx;line-height:1;white-space:nowrap}.cl .amt small{font-size:40px;margin-right:8px}
+.br{background:#fff;padding:30px var(--mx);flex:none}
+.fb{position:absolute;top:34px;right:64px}.fb img{width:230px}body.story .fb{position:static;align-self:flex-start;margin-bottom:10px}body.story .fb img{width:300px}body.sq .fb{top:20px;padding:10px 14px;border-radius:16px}body.sq .fb img{width:140px}
+.br h3{color:var(--forest);font-weight:700;font-size:20px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chip{background:var(--tint);border-radius:16px;padding:18px 18px;color:var(--navy);font-weight:700;font-size:23px;line-height:1.2;display:flex;align-items:center;gap:12px}
+body.story .br{padding:44px var(--mx)}body.story .chips{grid-template-columns:1fr;gap:16px}body.story .chip{font-size:28px;padding:24px}
+body.sq .br{padding:20px var(--mx)}body.sq .br h3{display:none}body.sq .chip{font-size:19px;padding:12px 14px}body.sq .cl{margin-top:16px;padding:12px 26px}body.sq .fh{padding:22px var(--mx) 26px}
+</style>
+TOP_SLW
+<div class="fh" style="position:relative"><div class="badge fb"><img src="../../../brand/logos/accreditation/philhealth-yakap-gamot-accredited.svg"></div><div class="q">May PhilHealth ka?</div><div class="h">Libreng<br><span class="g">Gamot!</span></div>
+<div class="cl"><div class="l">Claim<br>up to</div><div class="amt"><small>PHP</small>20,000</div></div></div>
+<div class="stripe"></div>
+<div class="br"><h3>Bring these to claim</h3><div class="chips"><div class="chip">CHK YAKAP prescription code</div><div class="chip">CHK Valid ID</div><div class="chip">CHK We'll assist you</div></div></div>
+FOOT_SLN
+""")
+
+# 9 YAKAP how-to carousel cards (basis: Nov 17, 2025 post), forest ground + white card
+YK_CSS = """<style>
+.yk{width:1080px;height:1080px;background:var(--forest);display:flex;flex-direction:column;align-items:center;padding:44px 64px 40px}
+.yk .lp{background:#fff;border-radius:999px;padding:12px 28px;flex:none}.yk .lp img{height:56px;display:block}
+.yk .card{flex:1 1 auto;width:100%;background:#fff;border-radius:36px;margin:30px 0 28px;padding:50px 56px;display:flex;flex-direction:column;justify-content:center;color:var(--navy);position:relative}
+.yk .card:after{content:"";position:absolute;top:34px;right:40px;width:34px;height:34px;background:linear-gradient(var(--green),var(--green)) center/34px 10px no-repeat,linear-gradient(var(--green),var(--green)) center/10px 34px no-repeat}
+.yk .sl{color:var(--green);font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase}
+.yk .t{font-weight:800;font-size:70px;line-height:1.04;margin-top:10px}
+.yk .d{font-size:32px;line-height:1.45;color:var(--slate);margin-top:24px}
+.yk ol{margin-top:22px;padding-left:0;list-style:none;display:grid;gap:14px}
+.yk ol li{display:flex;gap:18px;align-items:center;font-weight:600;font-size:33px}
+.yk ol li i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.yk .note{margin-top:30px;background:var(--tint);border-radius:18px;padding:20px 24px;font-weight:600;font-size:26px;color:var(--forest)}
+.yk .bar{width:100%;display:flex;justify-content:space-between;align-items:center;flex:none}
+.yk .mm{background:#fff;border-radius:999px;padding:10px 26px;font-weight:800;font-size:30px;color:var(--navy)}.yk .mm span{color:var(--green)}
+.yk .hot{background:var(--navy);color:#fff;border-radius:16px;padding:10px 24px;text-align:right;border:3px solid var(--green)}
+.yk .hot small{display:block;font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}.yk .hot b{font-weight:800;font-size:48px;line-height:1.05;color:#fff}
+.yk .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.yk .stat{background:var(--tint);border-radius:20px;padding:22px 24px}.yk .stat b{display:block;font-weight:800;font-size:54px;line-height:1;color:var(--forest)}.yk .stat span{display:block;font-weight:600;font-size:21px;margin-top:8px;line-height:1.3}
+.yk .src{font-size:16px;color:var(--slate);margin-top:16px}
+.cv{flex:1 1 auto;width:100%;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:10px 0}
+.cv .k{font-weight:700;font-size:34px;letter-spacing:.12em;text-transform:uppercase}
+.cv .h{font-size:104px;line-height:.95;margin-top:10px}
+.cv .ic{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.cv .ic div{background:rgba(255,255,255,.1);border:2px solid var(--green);border-radius:20px;padding:20px 12px;text-align:center;font-weight:600;font-size:21px;line-height:1.25}
+.cv .ic div b{display:block;font-weight:800;font-size:56px;line-height:1;color:#fff;margin-bottom:10px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.yk .ph{margin-top:26px;border-radius:24px;background-size:cover;background-position:center;flex:none}
+.cv .pp{margin-top:20px;height:147px;border-radius:24px;background:url(pharmacy.webp) center 45%/cover;border:4px solid #fff;flex:none}
+.cv .ic div b small{display:block;font-size:22px;letter-spacing:.1em;margin-bottom:2px}
+.cv .ttl{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.cv .badge{padding:10px 14px;border-radius:16px}.cv .badge img{width:150px}
+.cv .ttl .k{font-size:36px}
+.cv .sw{margin-top:34px;align-self:flex-start;background:#fff;color:var(--forest);font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border-radius:999px}
+</style>"""
+YK_BAR = '<div class="bar"><div class="mm">#Med<span>Mura</span></div><div class="hot"><small>YAKAP hotline, Sta. Lucia</small><b>0927 663 4020</b></div></div>'
+def yk(inner, cover=False):
+    body = inner if cover else f'<div class="card">{inner}</div>'
+    return f'{YK_CSS}<div class="yk"><div class="lp"><img src="{LOGO}"></div>{body}{YK_BAR}</div>'
+def ol(items): return "<ol>" + "".join(f"<li><i>{i}</i>{t}</li>" for i, t in enumerate(items, 1)) + "</ol>"
+YK_CARDS = [
+ yk('<div class="cv"><div class="ttl"><div class="k">How to claim your</div><div class="badge"><img src="../../../brand/logos/accreditation/philhealth-yakap-gamot-accredited.svg"></div></div><div class="h" style="font-size:118px;line-height:.92;margin-top:4px">Libreng<br><span class="g">YAKAP gamot</span></div><div class="ic" style="margin-top:28px"><div><b><small>PHP</small>20K</b>Claim up to PHP 20,000 a year</div><div><b>All</b>For all PhilHealth members</div><div><b>Free</b>Check-up and lab tests</div><div><b>5</b>Easy steps to claim</div></div><div class="pp"></div><div class="sw" style="margin-top:20px">Swipe to see how</div></div>', True),
+ yk('<div class="sl">Step 1</div><div class="t">Register to YAKAP</div><div class="d">Register through any of these:</div>' + ol(["eGovPH app", "Any PhilHealth office", "A YAKAP clinic near you"]) + '<div class="note">Message us and we will guide you.</div>'),
+ yk('<div class="sl">Step 2</div><div class="t">Choose your YAKAP clinic</div><div class="d">Pick a PhilHealth accredited YAKAP clinic near you. Your first visit there makes it your YAKAP clinic, and you get a YAKAP Empanelment Slip.</div><div class="note">Your chosen YAKAP clinic is where your check-ups happen.</div>'),
+ yk('<div class="sl">Step 3</div><div class="t">Get your free check-up or lab tests</div><div class="d" style="margin-top:16px">Done at your chosen YAKAP clinic.</div><div class="ph" style="height:255px;background-image:url(checkup.jpg)"></div><div class="note" style="margin-top:18px">Important: must be from your chosen YAKAP clinic.</div>'),
+ yk('<div class="sl">Step 4</div><div class="t">Get your GAMOT prescription</div><div class="d">If you need medicines, your YAKAP doctor issues a GAMOT prescription with a security code.</div><div class="note">Tip: take a photo of your prescription security code.</div>'),
+ yk('<div class="sl">Step 5</div><div class="t">Claim at MedSource Sta. Lucia</div><div class="d" style="margin-top:14px">Bring these to our Sta. Lucia Mall branch:</div>' + ol(["Your GAMOT prescription code", "A valid ID"]).replace("<ol>",'<ol style="margin-top:14px;gap:10px">') + '<div class="ph" style="height:140px;margin-top:16px;background-image:url(pharmacy.webp);background-position:center 60%"></div><div class="note" style="margin-top:14px">Sta Lucia Mall, Cainta. We will assist you!</div>'),
+ yk('<div class="sl">YAKAP facts</div><div class="t">YAKAP is growing</div><div class="stats"><div class="stat"><b>4,842</b><span>YAKAP clinics accredited nationwide</span></div><div class="stat"><b>3,952</b><span>GAMOT providers, MedSource Sta. Lucia included</span></div><div class="stat"><b>26.4M</b><span>Filipinos registered to YAKAP</span></div><div class="stat"><b>PHP 20K</b><span>Medicines per member, every year</span></div></div><div class="src">Source: PhilHealth figures reported by GMA News, December 2026</div>'),
+]
 
 # 3 Equipment carousel: 1080x1080 cards + one story
 CARDS = [("c-beds.jpg", "Hospital beds", "For wards, clinics and home care"), ("c-wheelchairs.jpg", "Wheelchairs", "Standard and transport"),
@@ -258,6 +362,9 @@ def subst(body, cls, PB):
             .replace("TOP_C", top(LOGO, "#033F75")).replace("TOP_GR", top(LOGOW, "#022A4F"))
             .replace("FOOT_NAVY_Q", foot("var(--navy)", "Get quote")).replace("FOOT_NAVY", foot("var(--navy)"))
             .replace("FOOT_FOREST", foot("var(--forest)")).replace("TOP_Y", top(LOGOW, "#fff", "San Mateo, Rizal", "Now in"))
+            .replace("TOP_SLW", top(LOGO, "#445C44", "Sta. Lucia Mall branch", "Now at our")).replace("TOP_SLC", top(LOGO, "#033F75", "Sta. Lucia Mall branch", "PhilHealth YAKAP GAMOT"))
+            .replace("FOOT_SLN", foot("var(--navy)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "Unit G1-21, Ground Level, Sta Lucia Mall Bldg 1, Felix Ave., Cainta, Rizal"))
+            .replace("FOOT_SLF", foot("var(--forest)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "Unit G1-21, Ground Level, Sta Lucia Mall Bldg 1, Felix Ave., Cainta, Rizal"))
             .replace("FOOT_Y", foot("var(--forest)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020")).replace("CHK", CHK))
     return body
 
@@ -283,6 +390,8 @@ LAND_CSS = """
 .rt .cardw{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 30px rgba(2,42,79,.2)}
 .rt .cardw .fld{border:2px solid var(--tint)}
 .rt .ft{font-weight:700;color:var(--forest);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.lst{display:flex;align-items:center;gap:14px}.lst span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--deep);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.lst b{display:block;font-weight:700;font-size:20px;line-height:1.15}.lst small{display:block;font-size:16px;opacity:.85;margin-top:2px}
 .claimL{display:flex;align-items:center;gap:16px;margin-top:14px}.claimL .l{font-weight:700;font-size:20px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase;border-left:6px solid var(--green);padding-left:12px}
 .claimL .amt{font-weight:800;font-size:60px;line-height:1}.claimL .amt small{font-size:28px;color:var(--green);margin-right:6px}
 """
@@ -307,11 +416,14 @@ LAND = {
  "5-company-clinics": land("var(--cream)", "var(--navy)", LOGO, KICK, 'Stock your<br><span style="color:var(--forest)">company clinic</span>', SB("For factories, offices and schools. All from one supplier."), '<div class="rt pad" style="background:#fff;color:var(--navy)">' + chk(["First-aid kits and refills","BP monitors and thermometers","Clinic beds and wheelchairs","Emergency and wound care"]) + '</div>', tagc="var(--navy)"),
  "6-request-quotation": land("var(--green)", "var(--deep)", LOGOW, KICK, 'Request a<br><span style="color:#fff">quotation</span>', SB("Send your list. We'll send our best wholesale price."), '<div class="rt pad" style="background:var(--forest);border-left-color:var(--navy)"><div class="cardw"><div class="ft">Quotation request</div><div class="fld">Hospital or company name</div><div class="fld">Items and quantities</div><div class="fld">Contact number</div><div class="gq">Get quote</div></div></div>', tagc="var(--deep)", acc="#fff"),
  "7-nationwide-shipping": land("var(--navy)", "#fff", LOGOW, KICK, 'Delivered to<br>your facility,<br><span class="g">nationwide</span>', SB("In-store pickup in San Mateo or shipping anywhere in the Philippines."), '<div class="rt" style="background-image:url(showroom.webp);background-position:20% 40%"></div>'),
+ "9-yakap-how-to-claim": land("var(--cream)", "var(--navy)", LOGO, "PhilHealth YAKAP GAMOT, Sta. Lucia Mall", 'How to claim<br>your <span style="color:var(--forest)">libreng<br>YAKAP gamot</span>', SB("5 easy steps. Up to PHP 20,000 a year."),
+   '<div class="rt pad" style="background:var(--navy);color:#fff;gap:16px">' + "".join(f'<div class="lst"><span>{i}</span><div><b>{a}</b><small>{b}</small></div></div>' for i,a,b in [(1,"Register to YAKAP","eGovPH app, PhilHealth office or clinic"),(2,"Choose your YAKAP clinic","Your first visit makes it yours"),(3,"Get your free check-up","Consultation and lab tests"),(4,"Get your GAMOT prescription","With its security code"),(5,"Claim at MedSource Sta. Lucia","Bring the code and a valid ID")]) + '</div>', "YAKAP hotline", "0927 663 4020", tagc="var(--navy)"),
+ "10-yakap-flyer-sta-lucia": land("var(--forest)", "#fff", LOGOW, "Now at our Sta. Lucia Mall branch", '<div style="font-size:30px;font-weight:600;text-transform:none;margin-bottom:6px">May PhilHealth ka?</div>Libreng <span class="g">gamot!</span>', '<div class="claimL"><div class="l">Claim<br>up to</div><div class="amt"><small>PHP</small>20,000</div></div><div class="sb" style="font-size:18px">Bring your YAKAP prescription code and a valid ID.</div>', '<div class="rt" style="background-image:url(pharmacy.webp)"><div class="badge" style="position:absolute;top:24px;right:24px;padding:12px 16px;border-radius:18px"><img src="../../../brand/logos/accreditation/philhealth-yakap-gamot-accredited.svg" style="width:190px"></div></div>', "YAKAP hotline", "0927 663 4020"),
  "8-yakap-libreng-gamot": land("var(--navy)", "#fff", LOGOW, "Now in San Mateo, Rizal", '<div style="font-size:30px;font-weight:600;text-transform:none;margin-bottom:6px">May PhilHealth ka?</div>Libreng <span class="g">gamot!</span>', '<div class="claimL"><div class="l">Claim<br>up to</div><div class="amt"><small>PHP</small>20,000</div></div><div class="sb" style="font-size:18px">Also serving at St. Mattheus Medical Hospital</div>', '<div class="rt" style="background-image:url(pharmacy.webp)"></div>', "YAKAP hotline", "0927 663 4020"),
 }
 
 SIZES = {"sq": (1080, 1080, 44, 30), "story": (1080, 1920, 124, 120), "card": (1080, 1080, 50, 30), "land": (1200, 628, 0, 0)}
-HB = {"sq": dict(HB1=64, HB2=92, HB3=92, HB4=70, HB5=80, HB6=88, HB7=76, HB8=112, QS=36, AM=78), "story": dict(HB1=104, HB2=160, HB3=140, HB4=116, HB5=120, HB6=140, HB7=124, HB8=168, QS=50, AM=100), "land": dict(LH=66),
+HB = {"sq": dict(HBA=72, HBB=132, HB1=64, HB2=92, HB3=92, HB4=70, HB5=80, HB6=88, HB7=76, HB8=112, ZQS=36, ZAM=78), "story": dict(HBA=112, HBB=168, HB1=104, HB2=160, HB3=140, HB4=116, HB5=120, HB6=140, HB7=124, HB8=168, ZQS=50, ZAM=100), "land": dict(LH=66),
       "card": dict(HB3=92)}
 
 def page(body, bg, cls):
@@ -326,17 +438,22 @@ def page(body, bg, cls):
 
 def main():
     Y = OUT.parent / "2026-12-15-yakap-san-mateo-ad"
+    Z = OUT.parent / "2026-12-15-yakap-sta-lucia-ads"; Z.mkdir(exist_ok=True)
+    route = lambda slug: Y if slug.startswith("8-") else Z if slug.startswith(("9-", "10-")) else OUT
     jobs = []
     for slug, (bg, body) in ADS.items():
-        d = Y if slug.startswith("8-") else OUT
-        jobs.append((d, f"{slug}-square", body, bg, "sq"))
+        d = route(slug)
+        if not slug.startswith("9-"):
+            jobs.append((d, f"{slug}-square", body, bg, "sq"))
         jobs.append((d, f"{slug}-vertical", body, bg, "story"))
+    for i, html in enumerate(YK_CARDS, 1):
+        jobs.append((route("9-"), f"9-yakap-how-to-claim-card{i}-square", html, "#445C44", "card"))
     for i, c in enumerate(CARDS, 1):
         jobs.append((OUT, f"3-equipment-carousel-card{i}-square", car_card(i, *c), "#fff", "card"))
     jobs.append((OUT, "3-equipment-carousel-card5-square", CAR_END, "#033F75", "card"))
     jobs.append((OUT, "3-equipment-carousel-vertical", CAR_END, "#033F75", "story"))
     for slug, body in LAND.items():
-        d = Y if slug.startswith("8-") else OUT
+        d = route(slug)
         jobs.append((d, f"{slug}-horizontal", body, "#fff", "land"))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
