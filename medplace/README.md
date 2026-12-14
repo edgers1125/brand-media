@@ -26,7 +26,7 @@ Structure: hook, what it is, selling point, then this closing block (approved De
 
 | Date | Publication | Branch | Status | Preview |
 | --- | --- | --- | --- | --- |
-| 2026-12-15 | [MedPlace B2B ads revamp (7 Meta ads)](posts/2026-12-15-medplace-b2b-ads/post.md) | Digital (0995 156 0801) | Approved, ads run by EJ | <img src="posts/2026-12-15-medplace-b2b-ads/1-hospital-supplies-square-1080x1080.png" width="120"> |
+| 2026-12-15 | [MedPlace B2B ads revamp (7 Meta ads)](posts/2026-12-15-medplace-b2b-ads/post.md) | Digital (0995 156 0801) | Approved, ads run by EJ | <img src="posts/2026-12-15-medplace-b2b-ads/4-everyday-supplies-square-1080x1080.png" width="120"> |
 
 ## Signage & print
 

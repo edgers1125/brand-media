@@ -58,121 +58,154 @@ body.story .hd img{{height:170px}} body.story .sub{{font-size:34px}} body.story 
 CHK = '<span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 WAVE = '<svg class="wave" viewBox="0 0 1080 70" preserveAspectRatio="none"><path d="M0 40 C180 0 360 0 540 30 C720 60 900 70 1080 25 L1080 70 L0 70Z" fill="#e0f4ef"/><path d="M0 52 C200 20 380 22 560 44 C740 66 920 64 1080 40" stroke="#17a589" stroke-width="6" fill="none"/></svg>'
 
-def foot(btn="Message us"):
-    return f"""{WAVE}<div class="ft"><div class="r"><div><div class="lab">Call or text MedPlace</div><div class="ph">{PHONE}</div><div class="em">{EMAIL}</div></div><div class="btn">{btn}</div></div></div>"""
+def foot(btn="Chat with us", style="wave"):
+    if style == "wave":
+        return f"""{WAVE}<div class="ft"><div class="r"><div><div class="lab">Call or text MedPlace</div><div class="ph">{PHONE}</div><div class="em">{EMAIL}</div></div><div class="btn">{btn}</div></div></div>"""
+    bg, fg, lab, bt = {"orange": ("var(--or)", "var(--on-or)", "var(--on-or)", "background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--or-deep)"),
+                       "deep": ("var(--teal-deep)", "#fff", "#e0f4ef", ""),
+                       "sun": ("var(--sun)", "var(--ink)", "var(--or-deep)", ""),
+                       "card": ("transparent", "var(--ink)", "var(--teal-deep)", "")}[style]
+    inner = f"""<div class="r"><div><div class="lab" style="color:{lab}">Call or text MedPlace</div><div class="ph" style="color:{fg}">{PHONE}</div><div class="em" style="color:{fg};opacity:.85">{EMAIL}</div></div><div class="btn" style="{bt}">{btn}</div></div>"""
+    if style == "card":
+        return f'<div style="padding:0 var(--mx) var(--pb);flex:none;position:relative;z-index:2"><div class="card ft" style="padding:24px 28px;background:#fff">{inner}</div></div>'
+    return f'<div class="ft" style="background:{bg};padding-top:30px">{inner}</div>'
 
-def head(chip, cls="", logo=LOGO):
-    return f'<div class="hd"><img src="{logo}"><span class="chip {cls}">{chip}</span></div>'
+def head(chip, cls="", pill=False):
+    logo = f'<img src="{LOGO}">' if not pill else f'<span style="background:#fff;border-radius:24px;padding:10px 16px;display:inline-block"><img src="{LOGO}" style="display:block"></span>'
+    return f'<div class="hd">{logo}<span class="chip {cls}">{chip}</span></div>'
 
 def li(items): return "".join(f'<div class="li">{CHK}{t}</div>' for t in items)
 
-# size dict: (W, H, pad-top, pad-bottom, headline size)
 SIZES = {"sq": (1080, 1080, 40, 34), "story": (1080, 1920, 130, 124)}
 
-def ad1(hs):  # Hospitals: warm white, orange blob, checklist card
-    return f"""<div class="blob" style="width:620px;height:620px;right:-220px;top:-180px;background:var(--sun)"></div>
-{head("For hospitals and clinics", "or")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Hospital supplies,<br><em>priced right.</em></div>
-<div class="sub">Medical supplies and equipment at budget-friendly wholesale prices.</div></div>
-<div class="card" style="display:grid;gap:18px">{li(["Medical supplies and consumables","Hospital equipment","Bulk and repeat orders","Nationwide shipping"])}</div></div>
-{foot()}"""
+# 1 Restock: teal ground, shelf grid, orange footer
+def ad4(hs):
+    tiles = "".join(f'<div class="tile" style="border-left:10px solid var(--or)">{t}<span class="chip sun" style="margin-left:auto;font-size:17px;padding:6px 14px">In stock</span></div>' for t in ["Face masks","Gloves","Cotton and alcohol","Syringes","IV sets","Gauze"])
+    return f"""<style>.page{{background:var(--teal-s)}} .grid.one{{grid-template-columns:1fr}} body.story .grid.one{{gap:20px}}</style>
+{head("Restock", "or", True)}
+<div class="main"><div><div class="h" style="font-size:{hs}px">Running low?<br><span class="tl">Restock today.</span></div>
+<div class="sub">Daily-use supplies for wards, clinics and offices.</div></div>
+<div class="grid one">{tiles}</div></div>
+{foot("Order now", "orange")}"""
 
-def ad2(hs):  # Bulk: sun ground, big orange sticker
-    return f"""<div class="blob" style="width:520px;height:520px;left:-200px;bottom:120px;background:#ffd9a8"></div>
-{head("Wholesale", "or")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Buy in bulk,<br><em>save more.</em></div>
-<div class="sub">The more you order, the better the price. Perfect for hospitals, clinics and pharmacies.</div></div>
-<div style="display:flex;gap:18px;flex-wrap:wrap"><span class="chip sun" style="font-size:26px;padding:14px 26px">By the box</span><span class="chip sun" style="font-size:26px;padding:14px 26px">By the case</span><span class="chip sun" style="font-size:26px;padding:14px 26px">Repeat orders</span></div></div>
-{foot("Get a quote")}"""
+# 2 Wheelchairs and beds: two rounded-diamond photo frames, card footer
+def dia(img, d, pos="50% 60%", z=1, extra=""):
+    return (f'<div style="width:{d}px;height:{d}px;border-radius:{int(d*0.16)}px;overflow:hidden;transform:rotate(45deg);box-shadow:0 10px 0 var(--line);border:10px solid #fff;position:relative;flex:none;z-index:{z};{extra}">'
+            f'<img src="{img}" style="position:absolute;width:142%;height:142%;left:-21%;top:-21%;object-fit:cover;object-position:{pos};transform:rotate(-45deg)"></div>')
 
-def ad3(hs, ph):  # Equipment: wheelchair photo
-    return f"""<div class="blob" style="width:700px;height:700px;right:-260px;top:140px;background:var(--teal-s)"></div>
-{head("Medical equipment")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Equipment that<br><em>moves with you.</em></div>
-<div class="sub">Wheelchairs, hospital beds and more, ready to ship.</div></div>
-<div style="display:flex;gap:26px;align-items:center"><div class="frame" style="width:{ph}px;height:{int(ph*1.15)}px;flex:none"><img src="wheelchair-orange.jpg" style="object-position:50% 70%"></div>
-<div style="display:grid;gap:14px">{li(["Wheelchairs","Hospital beds","Mobility aids","Monitors"])}</div></div></div>
-{foot()}"""
+def pic(img, w, h, pos, rot=0, extra=""):
+    return (f'<div style="width:{w}px;height:{h}px;border-radius:32px;overflow:hidden;border:10px solid #fff;box-shadow:0 10px 0 var(--line);flex:none;transform:rotate({rot}deg);{extra}">'
+            f'<img src="{img}" style="width:100%;height:100%;object-fit:cover;object-position:{pos};display:block"></div>')
 
-def ad4(hs):  # Consumables: teal ground tiles
-    tiles = "".join(f'<div class="tile">{CHK}{t}</div>' for t in ["Gloves","Syringes","Gauze","Face masks","IV sets","Cotton and alcohol"])
-    return f"""<div class="blob" style="width:900px;height:900px;left:-300px;top:-420px;background:var(--teal-s)"></div>
-{head("Everyday supplies", "sun")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Stock up on<br><span class="tl">the basics.</span></div>
-<div class="sub">Everyday consumables for wards, clinics and offices.</div></div>
-<div class="grid">{tiles}</div></div>
-{foot("Get a quote")}"""
+def ad3(hs, ph):
+    bw, bh, ww, wh = ph
+    return f"""<div class="blob" style="width:460px;height:460px;left:-160px;bottom:220px;background:var(--sun)"></div>
+{head("Equipment")}
+<div class="main" style="justify-content:space-between"><div style="display:flex;justify-content:center;align-items:flex-end;padding-top:10px">
+{pic("bed-electric.jpg", bw, bh, "50% 75%", -2)}{pic("wheelchair-orange.jpg", ww, wh, "50% 55%", 3, f"margin-left:-{int(ww*0.12)}px;position:relative;z-index:2")}</div>
+<div><div class="h" style="font-size:{hs}px">Wheelchairs and beds,<br><em>ready when you are.</em></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><span class="chip">Wheelchairs</span><span class="chip">Hospital beds</span><span class="chip">Walkers</span><span class="chip">Patient monitors</span></div></div></div>
+{foot("Chat with us", "card")}"""
 
-def ad5(hs):  # Company clinics
-    return f"""<div class="blob" style="width:560px;height:560px;right:-200px;bottom:160px;background:var(--sun)"></div>
-{head("For companies and schools")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Your company clinic,<br><em>fully stocked.</em></div>
-<div class="sub">One supplier for offices, factories and schools.</div></div>
-<div class="card" style="display:grid;gap:18px">{li(["First-aid kits and refills","BP monitors and thermometers","Clinic beds and wheelchairs","Wound care supplies"])}</div></div>
-{foot()}"""
+# 3 Sulit hospital: orange ground, white card, deep footer
+def ad1(hs):
+    return f"""<style>.page{{background:var(--or)}} .page .sub{{color:var(--on-or)}}</style>
+<div class="blob" style="width:700px;height:700px;right:-260px;top:-260px;background:#ff9a3d"></div>
+{head("Sulit for hospitals", "", True)}
+<div class="main"><div><div class="h" style="font-size:{hs}px;color:var(--on-or)">Sulit supplies,<br>hospital-grade.</div>
+<div class="sub">Everything your wards need, at prices that fit the budget.</div></div>
+<div class="card" style="display:grid;gap:18px;box-shadow:0 8px 0 var(--or-deep)">{li(["Ward and OR consumables","Beds, wheelchairs and monitors","Repeat orders, same good price","Shipped anywhere in the PH"])}</div></div>
+{foot("Chat with us", "deep")}"""
 
-def ad6(hs):  # Quotation
-    return f"""<div class="blob" style="width:760px;height:760px;left:50%;margin-left:-380px;top:260px;background:var(--or);opacity:.18"></div>
-{head("Free quotation", "or")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Send your list,<br><em>get a quote.</em></div>
-<div class="sub">Tell us what you need. We'll reply with our best price.</div></div>
-<div class="card form"><div class="fld">Hospital, clinic or company</div><div class="fld">Items and quantities</div><div class="fld">Contact number</div><div class="btn" style="text-align:center">Get my quote</div></div></div>
-{foot("Get a quote")}"""
+# 4 How much: chat bubbles
+def ad6(hs):
+    return f"""<style>.bub{{max-width:78%;border-radius:30px;padding:22px 28px;font-size:30px;font-weight:500;line-height:1.3}} .bub.in{{background:#fff;box-shadow:0 5px 0 var(--line);border-bottom-left-radius:8px}} .bub.out{{background:var(--or);color:var(--on-or);margin-left:auto;border-bottom-right-radius:8px;font-weight:700}} .bub small{{display:block;font-size:17px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:4px}} body.sq .bub{{font-size:25px;padding:16px 22px}} body.story .bub{{font-size:34px}}</style>
+{head("Price check", "sun")}
+<div class="main"><div class="h" style="font-size:{hs}px">How much?<br><em>Just ask.</em></div>
+<div style="display:grid;gap:18px"><div class="bub in"><small>You</small>Hi! How much for 10 boxes of gloves and a wheelchair?</div>
+<div class="bub out"><small>MedPlace</small>Here's our best price for your list. Want it shipped?</div>
+<div class="bub in"><small>You</small>Yes please!</div></div></div>
+{foot("Ask for price", "wave")}"""
 
-def ad7(hs, ph):  # Shipping
-    return f"""<div class="blob" style="width:640px;height:640px;left:-220px;top:180px;background:var(--sun)"></div>
-{head("Nationwide shipping")}
-<div class="main"><div><div class="h" style="font-size:{hs}px">Order today,<br><span class="tl">we ship nationwide.</span></div>
-<div class="sub">Message us and we'll ship it to your door.</div></div>
-<div style="display:flex;gap:26px;align-items:center;justify-content:space-between"><div style="display:grid;gap:14px">{li(["Ships anywhere in PH","Message us to order","Bulk or single orders"])}</div>
-<div class="frame" style="width:{ph}px;height:{int(ph*1.15)}px;flex:none;border-radius:50%"><img src="wheelchair-orange.jpg" style="object-position:50% 40%"></div></div></div>
-{foot()}"""
+# 5 Bulk tiers: sun ground, step bars, deep footer
+def ad2(hs):
+    bars = "".join(f'<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch"><div style="font-weight:700;font-size:var(--tf);text-align:center;margin-bottom:10px;color:var(--or-deep)">{t}</div><div style="height:{h}%;background:{c};border-radius:22px 22px 8px 8px;box-shadow:0 6px 0 var(--or-deep)"></div></div>' for t,h,c in [("Per pack",38,"#ffc58a"),("Per box",66,"#ffa14a"),("Per carton",100,"var(--or)")])
+    return f"""<style>.page{{background:var(--sun)}} .tiers{{--tf:26px;display:flex;gap:22px;align-items:flex-end;height:var(--th)}} body.sq .tiers{{--th:300px;--tf:22px}} body.story .tiers{{--th:640px;--tf:32px}}</style>
+{head("Bulk deals", "or", True)}
+<div class="main"><div><div class="h" style="font-size:{hs}px">More orders,<br><em>lower prices.</em></div>
+<div class="sub">Bigger order, smaller price per piece.</div></div>
+<div class="tiers">{bars}</div></div>
+{foot("Ask for bulk price", "deep")}"""
+
+# 6 Office clinic: clipboard checklist, orange footer
+def ad5(hs):
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:2px dashed var(--line);font-weight:700;font-size:var(--cf)"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:4px solid var(--teal);display:flex;align-items:center;justify-content:center">{CHK.replace("dot","dot") if False else ""}<svg viewBox="0 0 24 24" style="width:26px"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#17a589" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{t}</div>' for t in ["BP monitors and thermometers","First-aid kits","Wound care","Clinic beds and wheelchairs"])
+    return f"""<style>.clip{{--cf:28px;position:relative;background:#fff;border-radius:28px;padding:46px 34px 20px;box-shadow:0 8px 0 var(--line);border:3px solid var(--teal-s)}} .clip:before{{content:"";position:absolute;top:-22px;left:50%;margin-left:-110px;width:220px;height:46px;border-radius:14px;background:var(--teal-deep)}} body.sq .clip{{--cf:24px;padding:36px 28px 12px}} body.story .clip{{--cf:32px}}</style>
+<div class="blob" style="width:600px;height:600px;left:-240px;top:-200px;background:var(--teal-s)"></div>
+{head("For HR and admin")}
+<div class="main"><div><div class="h" style="font-size:{hs}px">Office clinic?<br><em>We've got the kit.</em></div>
+<div class="sub">Clinic supplies for workplaces and campuses, in one order.</div></div>
+<div class="clip">{rows}</div></div>
+{foot("Chat with us", "orange")}"""
+
+# 7 Ship: teal-deep ground, island route, sun footer
+def ad7(hs, ph):
+    stops = "".join(f'<div style="display:flex;align-items:center;gap:20px;position:relative;z-index:1"><span style="flex:none;width:44px;height:44px;border-radius:50%;background:{c};border:6px solid #fff"></span><span style="font-family:B;font-weight:800;font-size:var(--sf);color:#fff">{t}</span></div>' for t,c in [("Luzon","var(--or)"),("Visayas","#ffc58a"),("Mindanao","var(--teal)")])
+    return f"""<style>.page{{background:var(--teal-deep)}} .route{{--sf:44px;position:relative;display:grid;gap:var(--rg)}} .route:before{{content:"";position:absolute;left:19px;top:22px;bottom:22px;border-left:6px dashed rgba(255,255,255,.55)}} body.sq .route{{--rg:34px;--sf:40px}} body.story .route{{--rg:70px;--sf:56px}} .page .sub{{color:#e0f4ef}}</style>
+<div class="blob" style="width:520px;height:520px;right:-200px;top:-160px;background:#14806b"></div>
+{head("Ships nationwide", "or", True)}
+<div class="main"><div><div class="h" style="font-size:{hs}px;color:#fff">Wherever you are,<br><span style="color:#ffc58a">we ship.</span></div>
+<div class="sub">Order through chat, bulk or single.</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="route">{stops}</div>
+<div style="width:{ph}px;height:{ph}px;border-radius:50%;overflow:hidden;border:10px solid #fff;flex:none"><img src="wheelchair-orange.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%"></div></div></div>
+{foot("Chat with us", "sun")}"""
 
 ADS = {
- "1-hospital-supplies": (ad1, dict(sq=(92,), story=(118,))),
- "2-bulk-orders": (ad2, dict(sq=(104,), story=(132,))),
- "3-equipment": (ad3, dict(sq=(84, 300), story=(108, 500))),
- "4-everyday-supplies": (ad4, dict(sq=(96,), story=(124,))),
- "5-company-clinics": (ad5, dict(sq=(80,), story=(104,))),
- "6-request-quote": (ad6, dict(sq=(96,), story=(124,))),
- "7-nationwide-shipping": (ad7, dict(sq=(82, 270), story=(104, 390))),
+ "1-hospital-supplies": (ad1, dict(sq=(100,), story=(124,))),
+ "2-bulk-orders": (ad2, dict(sq=(96,), story=(128,))),
+ "3-equipment": (ad3, dict(sq=(62, (480, 440, 330, 380)), story=(84, (560, 700, 420, 560)))),
+ "4-everyday-supplies": (ad4, dict(sq=(84,), story=(120,))),
+ "5-company-clinics": (ad5, dict(sq=(84,), story=(94,))),
+ "6-request-quote": (ad6, dict(sq=(92,), story=(140,))),
+ "7-nationwide-shipping": (ad7, dict(sq=(90, 330), story=(100, 420))),
 }
 
-# Horizontal 1200x628: left text panel, right visual
 LAND_CSS = """
-.L{display:grid;grid-template-columns:680px 520px;width:1200px;height:628px;background:var(--surface)}
-.lt{padding:36px 40px 30px 48px;display:flex;flex-direction:column;justify-content:space-between}
-.lt img.lg{height:84px;align-self:flex-start}
-.lt .h{font-size:64px}
+.L{display:grid;grid-template-columns:660px 540px;width:1200px;height:628px;background:var(--surface)}
+.lt{padding:34px 40px 28px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.lt img.lg{height:80px;align-self:flex-start}
+.lt .h{font-size:58px}
 .lt .sub{font-size:21px;margin-top:10px}
 .lt .ct{display:flex;align-items:flex-end;justify-content:space-between}
 .lt .lab{font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
-.lt .ph{font-family:B;font-weight:800;font-size:42px;line-height:1.05}
+.lt .ph{font-family:B;font-weight:800;font-size:40px;line-height:1.05}
 .lt .btn{font-size:20px;padding:12px 20px}
-.rt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:36px 40px;gap:12px}
+.rt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:34px 40px;gap:12px}
 .rt .li{font-size:23px}.rt .dot{width:34px;height:34px}
 .rt .tile{font-size:20px;padding:14px}
 """
 
-def land(head_html, sub, right, btn="Message us"):
-    return f"""<div class="L"><div class="lt"><img class="lg" src="{LOGO}"><div><div class="h">{head_html}</div><div class="sub">{sub}</div></div>
-<div class="ct"><div><div class="lab">Call or text MedPlace</div><div class="ph">{PHONE}</div></div><div class="btn">{btn}</div></div></div>{right}</div>"""
+def land(head_html, sub, right, btn="Chat with us", bg="var(--surface)", fg="var(--ink)", lab="var(--teal-deep)", pill=False, bstyle=""):
+    logo = f'<img class="lg" src="{LOGO}">' if not pill else f'<span style="background:#fff;border-radius:18px;padding:8px 12px;align-self:flex-start"><img src="{LOGO}" style="height:66px;display:block"></span>'
+    return f"""<div class="L" style="background:{bg};color:{fg}"><div class="lt">{logo}<div><div class="h" style="color:{fg}">{head_html}</div><div class="sub" style="color:{fg};opacity:.85">{sub}</div></div>
+<div class="ct"><div><div class="lab" style="color:{lab}">Call or text MedPlace</div><div class="ph" style="color:{fg}">{PHONE}</div></div><div class="btn" style="{bstyle}">{btn}</div></div></div>{right}</div>"""
 
-PHOTO_R = lambda pos: f'<div class="rt" style="background:url(wheelchair-orange.jpg) {pos}/cover"><span class="chip or" style="position:absolute;top:24px;right:24px">Nationwide shipping</span></div>'
+BUB = '<div style="border-radius:22px;padding:14px 18px;font-size:19px;line-height:1.3;{s}">{t}</div>'
 LAND = {
- "1-hospital-supplies": land("Hospital supplies,<br><em>priced right.</em>", "Medical supplies and equipment at wholesale prices.",
-    '<div class="rt" style="background:var(--sun)">' + li(["Medical supplies","Hospital equipment","Bulk orders","Nationwide shipping"]) + '</div>'),
- "2-bulk-orders": land("Buy in bulk,<br><em>save more.</em>", "The more you order, the better the price.",
-    '<div class="rt" style="background:var(--or);align-items:center;text-align:center"><div class="h" style="font-size:110px;color:var(--on-or)">BULK</div><div style="font-weight:700;font-size:26px;color:var(--on-or)">By the box or by the case</div></div>', "Get a quote"),
- "3-equipment": land("Equipment that<br><em>moves with you.</em>", "Wheelchairs, hospital beds and more, ready to ship.", PHOTO_R("50% 65%")),
- "4-everyday-supplies": land("Stock up on<br><span class=\"tl\">the basics.</span>", "Everyday consumables for wards, clinics and offices.",
-    '<div class="rt" style="background:var(--teal-s)"><div class="grid" style="gap:10px">' + "".join(f'<div class="tile">{CHK}{t}</div>' for t in ["Gloves","Syringes","Gauze","Face masks","IV sets","Cotton, alcohol"]) + '</div></div>', "Get a quote"),
- "5-company-clinics": land("Your company clinic,<br><em>fully stocked.</em>", "One supplier for offices, factories and schools.",
-    '<div class="rt" style="background:var(--teal-s)">' + li(["First-aid kits","BP monitors","Clinic beds","Wound care"]) + '</div>'),
- "6-request-quote": land("Send your list,<br><em>get a quote.</em>", "Tell us what you need. We'll reply with our best price.",
-    '<div class="rt" style="background:var(--sun)"><div class="card form" style="padding:22px"><div class="fld" style="font-size:18px;padding:10px 14px">Hospital, clinic or company</div><div class="fld" style="font-size:18px;padding:10px 14px">Items and quantities</div><div class="btn" style="text-align:center;font-size:20px">Get my quote</div></div></div>', "Get a quote"),
- "7-nationwide-shipping": land("Order today,<br><span class=\"tl\">we ship nationwide.</span>", "Message us and we'll ship it to your door.",
-    '<div class="rt" style="background:var(--teal-deep);color:#fff;align-items:flex-start"><div class="h" style="font-size:58px;color:#fff">Anywhere<br>in the PH</div><div style="display:flex;gap:10px;margin-top:10px"><span class="chip or">Message us</span><span class="chip" style="background:#fff">Bulk or single</span></div></div>'),
+ "4-everyday-supplies": land("Running low?<br><span class=\"tl\">Restock today.</span>", "Daily-use supplies for wards, clinics and offices.",
+    '<div class="rt" style="background:#fff;gap:10px">' + "".join(f'<div class="tile" style="border-left:8px solid var(--or);background:var(--surface)">{t}</div>' for t in ["Face masks","Gloves","Cotton and alcohol","Syringes","IV sets"]) + '</div>', "Order now", bg="var(--teal-s)", pill=True),
+ "3-equipment": land("Wheelchairs and beds,<br><em>ready when you are.</em>", "For hospital rooms, clinics and home care.",
+    '<div class="rt" style="flex-direction:row;align-items:center;justify-content:center;padding:30px 24px">' + pic("bed-electric.jpg", 270, 360, "50% 75%", -2) + pic("wheelchair-orange.jpg", 200, 280, "50% 55%", 3, "margin-left:-28px;margin-top:60px;position:relative;z-index:2") + '</div>'),
+ "1-hospital-supplies": land("Sulit supplies,<br>hospital-grade.", "Everything your wards need, at prices that fit the budget.",
+    '<div class="rt"><div class="card" style="display:grid;gap:14px">' + li(["Ward and OR consumables","Beds, wheelchairs, monitors","Repeat orders","Shipped anywhere in the PH"]) + '</div></div>', bg="var(--or)", fg="var(--on-or)", lab="var(--on-or)", pill=True, bstyle="background:#fff;box-shadow:0 5px 0 var(--or-deep)"),
+ "6-request-quote": land("How much?<br><em>Just ask.</em>", "Send us your list and we'll reply with a price.",
+    '<div class="rt" style="background:var(--sun);gap:14px">' + BUB.format(s="background:#fff;margin-right:60px", t="Hi! How much for 10 boxes of gloves and a wheelchair?") + BUB.format(s="background:var(--or);color:var(--on-or);font-weight:700;margin-left:60px", t="Here's our best price. Want it shipped?") + BUB.format(s="background:#fff;margin-right:160px", t="Yes please!") + '</div>', "Ask for price"),
+ "2-bulk-orders": land("More orders,<br><em>lower prices.</em>", "Bigger order, smaller price per piece.",
+    '<div class="rt" style="flex-direction:row;align-items:flex-end;gap:16px;padding-bottom:44px">' + "".join(f'<div style="flex:1;text-align:center"><div style="font-weight:700;font-size:18px;color:var(--or-deep);margin-bottom:8px">{t}</div><div style="height:{h}px;background:{c};border-radius:18px 18px 6px 6px;box-shadow:0 5px 0 var(--or-deep)"></div></div>' for t,h,c in [("Per pack",150,"#ffc58a"),("Per box",260,"#ffa14a"),("Per carton",390,"var(--or)")]) + '</div>', "Ask for bulk price", bg="var(--sun)", lab="var(--or-deep)", pill=True),
+ "5-company-clinics": land("Office clinic?<br><em>We've got the kit.</em>", "Clinic supplies for workplaces and campuses, in one order.",
+    '<div class="rt" style="background:var(--teal-s)"><div class="card" style="padding:30px 26px 14px;position:relative"><div style="position:absolute;top:-16px;left:50%;margin-left:-80px;width:160px;height:34px;border-radius:10px;background:var(--teal-deep)"></div>' + "".join(f'<div style="padding:10px 0;border-bottom:2px dashed var(--line);font-weight:700;font-size:21px">&#9745; {t}</div>' for t in ["BP monitors","First-aid kits","Wound care","Clinic beds"]) + '</div></div>'),
+ "7-nationwide-shipping": land("Wherever you are,<br><span style=\"color:#ffc58a\">we ship.</span>", "Order through chat, bulk or single.",
+    '<div class="rt" style="gap:30px">' + "".join(f'<div style="display:flex;align-items:center;gap:16px"><span style="width:34px;height:34px;border-radius:50%;background:{c};border:5px solid #fff"></span><span style="font-family:B;font-weight:800;font-size:40px;color:#fff">{t}</span></div>' for t,c in [("Luzon","var(--or)"),("Visayas","#ffc58a"),("Mindanao","var(--teal)")]) + '</div>', bg="var(--teal-deep)", fg="#fff", lab="#e0f4ef", pill=True),
 }
 
 def page(inner, cls, W, H, pt=0, pb=0, extra=""):
