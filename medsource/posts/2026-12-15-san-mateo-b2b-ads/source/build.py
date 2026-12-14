@@ -311,6 +311,9 @@ YK_CSS = """<style>
 .yk .ph{margin-top:26px;border-radius:24px;background-size:cover;background-position:center;flex:none}
 .cv .pp{margin-top:20px;height:147px;border-radius:24px;background:url(pharmacy.webp) center 45%/cover;border:4px solid #fff;flex:none}
 .cv .ic div b small{display:block;font-size:22px;letter-spacing:.1em;margin-bottom:2px}
+.yk .locs{display:grid;gap:14px;margin-top:20px}.yk .locs div{display:grid;grid-template-columns:72px 1fr;column-gap:18px;align-items:center;background:var(--tint);border-radius:18px;padding:12px 18px}
+.yk .locs span{grid-row:span 2;width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.yk .locs span img{width:100%;height:100%;object-fit:contain}
+.yk .locs b{font-weight:800;font-size:27px;line-height:1.15}.yk .locs small{font-size:19px;color:var(--slate)}
 .cv .ttl{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .cv .badge{padding:10px 14px;border-radius:16px}.cv .badge img{width:150px}
 .cv .ttl .k{font-size:36px}
@@ -330,6 +333,48 @@ YK_CARDS = [
  yk('<div class="sl">Step 5</div><div class="t">Claim at MedSource Sta. Lucia</div><div class="d" style="margin-top:14px">Bring these to our Sta. Lucia Mall branch:</div>' + ol(["Your GAMOT prescription code", "A valid ID"]).replace("<ol>",'<ol style="margin-top:14px;gap:10px">') + '<div class="ph" style="height:140px;margin-top:16px;background-image:url(pharmacy.webp);background-position:center 60%"></div><div class="note" style="margin-top:14px">Sta Lucia Mall, Cainta. We will assist you!</div>'),
  yk('<div class="sl">YAKAP facts</div><div class="t">YAKAP is growing</div><div class="stats"><div class="stat"><b>4,842</b><span>YAKAP clinics accredited nationwide</span></div><div class="stat"><b>3,952</b><span>GAMOT providers, MedSource Sta. Lucia included</span></div><div class="stat"><b>26.4M</b><span>Filipinos registered to YAKAP</span></div><div class="stat"><b>PHP 20K</b><span>Medicines per member, every year</span></div></div><div class="src">Source: PhilHealth figures reported by GMA News, December 2026</div>'),
 ]
+
+# 11 San Mateo claim carousel: same cards, San Mateo bar and Step 5
+SM_STEP5 = yk('<div class="sl">Step 5</div><div class="t">Claim at MedSource</div><div class="d" style="margin-top:14px">Bring your GAMOT prescription code and a valid ID to either of these:</div><div class="locs"><div><span><img src="../../../brand/logos/medsource/medsource-icon.svg"></span><b>MedSource San Mateo</b><small>RNC Building, Gen. Luna Ave., Ampid I</small></div><div><span><img src="st-mattheus-logo.png"></span><b>St. Mattheus Medical Hospital</b><small>San Mateo, Rizal</small></div></div><div class="ph" style="height:150px;margin-top:16px;background-image:url(pharmacy.webp);background-position:center 60%"></div>')
+SM_CARDS = [c.replace("YAKAP hotline, Sta. Lucia", "YAKAP hotline, San Mateo") for c in YK_CARDS]
+SM_CARDS[5] = SM_STEP5.replace("YAKAP hotline, Sta. Lucia", "YAKAP hotline, San Mateo")
+SM_CARDS[6] = SM_CARDS[6].replace("GAMOT providers, MedSource Sta. Lucia included", "GAMOT providers, MedSource included")
+SM_CARDS[3] = SM_CARDS[3]
+ADS["11-yakap-how-to-claim-san-mateo"] = ("#FFFDF8", ADS["9-yakap-how-to-claim"][1]
+    .replace("TOP_SLC", "TOP_SMC").replace("FOOT_SLF", "FOOT_SMF")
+    .replace("<b>Claim at MedSource Sta. Lucia</b><span>Bring the code and a valid ID, we'll assist you</span>", "<b>Claim at MedSource</b><span>MedSource San Mateo (RNC Building) or St. Mattheus Medical Hospital</span>"))
+
+# 12 to 14 YAKAP location ads (San Mateo branch, St. Mattheus, Antipolo Centro de Medikal)
+LOC_CSS = """<style>
+.lh{flex:1 1 auto;padding:34px var(--mx) 40px;color:#fff;display:flex;flex-direction:column;justify-content:center;position:relative}
+.lh .q{font-weight:600;font-size:ZQSpx;line-height:1.1}
+.lh .h{font-size:HBBpx;margin-top:6px}
+.cl{margin-top:24px;background:var(--green);color:var(--deep);border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
+.cl .l{font-weight:700;font-size:28px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase}
+.cl .amt{font-weight:800;font-size:ZAMpx;line-height:1;white-space:nowrap}.cl .amt small{font-size:40px;margin-right:8px}
+.fb{position:absolute;top:30px;right:64px;padding:10px 14px;border-radius:16px}.fb img{width:160px}
+body.story .fb{position:static;align-self:flex-start;margin-bottom:22px}body.story .fb img{width:240px}
+.wh{background:var(--cream);padding:28px var(--mx);flex:none;display:flex;align-items:center;gap:24px}
+.wh .lg{flex:none;width:120px;height:120px;border-radius:50%;background:#fff;border:3px solid var(--tint);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wh .lg img{width:100%;height:100%;object-fit:contain}.wh .lg.ms img{width:66%;height:auto}
+.wh small{display:block;color:var(--forest);font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.wh b{display:block;color:var(--navy);font-weight:800;font-size:38px;line-height:1.1;margin-top:4px}
+.wh span{display:block;color:var(--slate);font-size:22px;margin-top:6px}
+body.story .wh{padding:48px var(--mx)}body.story .wh .lg{width:150px;height:150px}body.story .wh b{font-size:42px}
+body.sq .wh{padding:18px var(--mx)}body.sq .wh .lg{width:96px;height:96px}body.sq .wh b{font-size:30px}body.sq .wh span{font-size:18px}body.sq .wh small{font-size:16px}
+body.sq .lh{padding:22px var(--mx) 26px}body.sq .cl{margin-top:16px;padding:12px 26px}
+</style>"""
+def loc_ad(hero_bg, logo_html, small, name, sub, top_kick):
+    return f"""{LOC_CSS}
+<div class="top"><img class="logo" src="{LOGO}"><div class="kick" style="color:#445C44">Now serving YAKAP at<b>{top_kick}</b></div></div>
+<div class="lh" style="background:{hero_bg}"><div class="badge fb"><img src="../../../brand/logos/accreditation/philhealth-yakap-gamot-accredited.svg"></div><div class="q">May PhilHealth ka?</div><div class="h">Libreng<br><span class="g">Gamot!</span></div>
+<div class="cl"><div class="l">Claim<br>up to</div><div class="amt"><small>PHP</small>20,000</div></div></div>
+<div class="stripe"></div>
+<div class="wh">{logo_html}<div><small>{small}</small><b>{name}</b><span>{sub}</span></div></div>
+FOOT_SMN"""
+ADS["12-yakap-san-mateo-branch"] = ("#fff", loc_ad("linear-gradient(180deg,rgba(2,42,79,.88),rgba(2,42,79,.94)),url(pharmacy.webp) center 45%/cover", '<div class="lg ms"><img src="../../../brand/logos/medsource/medsource-icon.svg"></div>', "Claim it here", "MedSource San Mateo", "RNC Building, B125 L2-F Gen. Luna Ave., Ampid I", "San Mateo branch"))
+ADS["13-yakap-st-mattheus"] = ("#fff", loc_ad("var(--forest)", '<div class="lg"><img src="st-mattheus-logo.png"></div>', "Now also serving at", "St. Mattheus Medical Hospital", "San Mateo, Rizal", "St. Mattheus"))
+ADS["14-yakap-antipolo-centro-de-medikal"] = ("#fff", loc_ad("linear-gradient(180deg,#2F4530,#445C44)", '<div class="lg"><img src="acmh-logo.png"></div>', "Now also serving at", "Antipolo Centro de Medikal Hospital", "Antipolo, Rizal", "Antipolo Centro de Medikal"))
 
 # 3 Equipment carousel: 1080x1080 cards + one story
 CARDS = [("c-beds.jpg", "Hospital beds", "For wards, clinics and home care"), ("c-wheelchairs.jpg", "Wheelchairs", "Standard and transport"),
@@ -365,6 +410,9 @@ def subst(body, cls, PB):
             .replace("TOP_SLW", top(LOGO, "#445C44", "Sta. Lucia Mall branch", "Now at our")).replace("TOP_SLC", top(LOGO, "#033F75", "Sta. Lucia Mall branch", "PhilHealth YAKAP GAMOT"))
             .replace("FOOT_SLN", foot("var(--navy)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "Unit G1-21, Ground Level, Sta Lucia Mall Bldg 1, Felix Ave., Cainta, Rizal"))
             .replace("FOOT_SLF", foot("var(--forest)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "Unit G1-21, Ground Level, Sta Lucia Mall Bldg 1, Felix Ave., Cainta, Rizal"))
+            .replace("TOP_SMC", top(LOGO, "#033F75", "San Mateo branch", "PhilHealth YAKAP GAMOT"))
+            .replace("FOOT_SMF", foot("var(--forest)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "RNC Building, B125 L2-F Gen. Luna Ave., Ampid I, San Mateo, Rizal"))
+            .replace("FOOT_SMN", foot("var(--navy)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020", "RNC Building, B125 L2-F Gen. Luna Ave., Ampid I, San Mateo, Rizal"))
             .replace("FOOT_Y", foot("var(--forest)", "Message us", "PhilHealth YAKAP hotline", "0927 663 4020")).replace("CHK", CHK))
     return body
 
@@ -436,18 +484,37 @@ def page(body, bg, cls):
         html = html.replace(k, str(v))
     return html, W, H
 
+
+B_ACC = '../../../brand/logos/accreditation/philhealth-yakap-gamot-accredited.svg'
+LAND["11-yakap-how-to-claim-san-mateo"] = (LAND["9-yakap-how-to-claim"].replace("PhilHealth YAKAP GAMOT, Sta. Lucia Mall", "PhilHealth YAKAP GAMOT, San Mateo")
+    .replace("<b>Claim at MedSource Sta. Lucia</b><small>Bring the code and a valid ID</small>", "<b>Claim at MedSource</b><small>San Mateo RNC Building or St. Mattheus</small>"))
+def loc_land(kick, logo_panel):
+    return land("var(--navy)", "#fff", LOGOW, kick, '<div style="font-size:30px;font-weight:600;text-transform:none;margin-bottom:6px">May PhilHealth ka?</div>Libreng <span class="g">gamot!</span>',
+        '<div class="claimL"><div class="l">Claim<br>up to</div><div class="amt"><small>PHP</small>20,000</div></div>', logo_panel, "YAKAP hotline", "0927 663 4020")
+def logo_panel(img, name, sub):
+    return (f'<div class="rt pad" style="background:var(--cream);color:var(--navy);align-items:center;text-align:center;gap:10px">'
+            f'<div class="badge" style="position:absolute;top:20px;right:20px;padding:8px 12px;border-radius:14px"><img src="{B_ACC}" style="width:120px"></div>'
+            f'<div style="width:190px;height:190px;border-radius:50%;background:#fff;border:3px solid var(--tint);overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:30px"><img src="{img}" style="width:100%;height:100%;object-fit:contain"></div>'
+            f'<div style="font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)">Now also serving at</div><div style="font-weight:800;font-size:28px;line-height:1.15">{name}</div><div style="font-size:17px;color:var(--slate)">{sub}</div></div>')
+LAND["12-yakap-san-mateo-branch"] = loc_land("Now in San Mateo, Rizal", f'<div class="rt" style="background-image:url(pharmacy.webp)"><div class="badge" style="position:absolute;top:24px;right:24px;padding:12px 16px;border-radius:18px"><img src="{B_ACC}" style="width:170px"></div><div style="position:absolute;left:24px;right:24px;bottom:24px;background:#fff;border-radius:16px;padding:14px 18px;color:var(--navy)"><div style="font-weight:800;font-size:22px">MedSource San Mateo</div><div style="font-size:15px;color:var(--slate)">RNC Building, Gen. Luna Ave., Ampid I</div></div></div>')
+LAND["13-yakap-st-mattheus"] = loc_land("Now serving YAKAP at St. Mattheus", logo_panel("st-mattheus-logo.png", "St. Mattheus Medical Hospital", "San Mateo, Rizal"))
+LAND["14-yakap-antipolo-centro-de-medikal"] = loc_land("Now serving YAKAP in Antipolo", logo_panel("acmh-logo.png", "Antipolo Centro de Medikal Hospital", "Antipolo, Rizal"))
+
 def main():
     Y = OUT.parent / "2026-12-15-yakap-san-mateo-ad"
     Z = OUT.parent / "2026-12-15-yakap-sta-lucia-ads"; Z.mkdir(exist_ok=True)
-    route = lambda slug: Y if slug.startswith("8-") else Z if slug.startswith(("9-", "10-")) else OUT
+    W2 = OUT.parent / "2026-12-15-yakap-san-mateo-set"; W2.mkdir(exist_ok=True)
+    route = lambda slug: Y if slug.startswith("8-") else Z if slug.startswith(("9-", "10-")) else W2 if slug.startswith(("11-", "12-", "13-", "14-")) else OUT
     jobs = []
     for slug, (bg, body) in ADS.items():
         d = route(slug)
-        if not slug.startswith("9-"):
+        if not slug.startswith(("9-", "11-")):
             jobs.append((d, f"{slug}-square", body, bg, "sq"))
         jobs.append((d, f"{slug}-vertical", body, bg, "story"))
     for i, html in enumerate(YK_CARDS, 1):
         jobs.append((route("9-"), f"9-yakap-how-to-claim-card{i}-square", html, "#445C44", "card"))
+    for i, html in enumerate(SM_CARDS, 1):
+        jobs.append((route("11-"), f"11-yakap-how-to-claim-san-mateo-card{i}-square", html, "#445C44", "card"))
     for i, c in enumerate(CARDS, 1):
         jobs.append((OUT, f"3-equipment-carousel-card{i}-square", car_card(i, *c), "#fff", "card"))
     jobs.append((OUT, "3-equipment-carousel-card5-square", CAR_END, "#033F75", "card"))

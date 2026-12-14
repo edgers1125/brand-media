@@ -8,6 +8,7 @@ Every MedSource publication in one place: social posts, signage and print, plus 
 
 | Date | Publication | Branch | Status | Preview |
 | --- | --- | --- | --- | --- |
+| Dec 15, 2026 | [San Mateo YAKAP ads: How to Claim, San Mateo branch, St. Mattheus, Antipolo Centro de Medikal](posts/2026-12-15-yakap-san-mateo-set/post.md) | San Mateo, St. Mattheus, Antipolo Centro de Medikal (YAKAP hotline) | Approved, ads run by EJ | <img src="posts/2026-12-15-yakap-san-mateo-set/11-yakap-how-to-claim-san-mateo-card1-square-1080x1080.png" width="120"> |
 | Dec 15, 2026 | [Sta. Lucia YAKAP ads: How to Claim carousel and ad-safe flyer](posts/2026-12-15-yakap-sta-lucia-ads/post.md) | Sta. Lucia Mall (YAKAP hotline) | Approved, ads run by EJ | <img src="posts/2026-12-15-yakap-sta-lucia-ads/9-yakap-how-to-claim-card1-square-1080x1080.png" width="120"> |
 | Dec 15, 2026 | [San Mateo B2B ads: medical supplies and equipment (7 Meta ads)](posts/2026-12-15-san-mateo-b2b-ads/post.md) | San Mateo (0956 783 2775) | Approved, ads run by EJ | <img src="posts/2026-12-15-san-mateo-b2b-ads/1-hospital-partner-square-1080x1080.png" width="120"> |
 | Dec 15, 2026 | [Libreng Gamot with PhilHealth YAKAP, San Mateo ad](posts/2026-12-15-yakap-san-mateo-ad/post.md) | San Mateo (YAKAP hotline) | Approved, ads run by EJ | <img src="posts/2026-12-15-yakap-san-mateo-ad/8-yakap-libreng-gamot-square-1080x1080.png" width="120"> |
