@@ -9,11 +9,24 @@ Publications, signage and print for MedPlace Medical Supplies & Pharma. Brand ru
 **Banner line:** Your #1 Provider of Medical Supplies & Equipment. Affordable medical supplies trusted by hospitals nationwide!
 **Rules:** no em dashes in any copy. Scheduling does not use Metricool.
 
+## Caption standard
+
+Structure: hook, what it is, selling point, then this closing block (approved Dec 14, 2026). MedPlace is not on Lazada or Shopee yet, so leave them out until they go live. Keep MedPlace visibly separate from MedSource: no #MedMura, MedSource taglines, hashtags or store photos.
+
+```
+📩 Message us po for your quotation!
+📞 0995 156 0801
+✉️ davemedplace@gmail.com
+🚚 Nationwide shipping
+
+#MedPlace #YourNo1Provider #MedicalSupplies #MedicalEquipment #AffordableMedicalSupplies #Philippines
+```
+
 ## Social posts
 
 | Date | Publication | Branch | Status | Preview |
 | --- | --- | --- | --- | --- |
-| | None yet | | | |
+| 2026-12-15 | [MedPlace B2B ads revamp (7 Meta ads)](posts/2026-12-15-medplace-b2b-ads/post.md) | Digital (0995 156 0801) | Approved, ads run by EJ | <img src="posts/2026-12-15-medplace-b2b-ads/1-hospital-supplies-square-1080x1080.png" width="120"> |
 
 ## Signage & print
 
